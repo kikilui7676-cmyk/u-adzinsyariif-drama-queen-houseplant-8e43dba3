@@ -1,20 +1,13 @@
-"""Drama Queen Houseplant — make.fun one-liner entry.
-
-Writes the plant's own one-line complaint to $MAKEFUN_OUTPUT_DIR/entry.txt.
-Final line (125 chars, tournament winner after 3 revision rounds):
-"Day twelve without water: my leaves are crispy, my soil has shrunk from the pot, and even the cactus next door is judging me."
-"""
-
 import os
 
-LINE = "Day twelve without water: my leaves are crispy, my soil has shrunk from the pot, and even the cactus next door is judging me."
+ENTRY = "My last words, day 14: tell the spider I loved him, tell the cactus I forgive him, and tell my owner the watering can was RIGHT THERE."
 
 
-def main() -> None:
-    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
